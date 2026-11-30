@@ -64,6 +64,7 @@ export const PAGE_GROUPS: PageGroup[] = [
             { id: 'E-01', name: 'Dashboard', userType: 'Employee' },
             { id: 'E-02a', name: 'New Project', userType: 'Employee' },
             { id: 'E-CUSTOMERS', name: 'Customers', userType: 'Employee' },
+            { id: 'E-PEOPLE', name: 'People', userType: 'Employee' },
             { id: 'E-INBOX', name: 'Inbox', userType: 'Employee' },
             { id: 'E-TASKS', name: 'Tasks', userType: 'Employee' },
             { id: 'E-04', name: 'Calendar', userType: 'Employee' },
@@ -75,6 +76,7 @@ export const PAGE_GROUPS: PageGroup[] = [
         pages: [
             { id: 'E-16', name: 'Income Actionator', userType: 'Admin' },
             { id: 'E-17', name: 'Commission Compass', userType: 'Admin' },
+            { id: 'E-COSTING', name: 'Job Costing & P&L', userType: 'Admin' },
         ]
     },
     {
@@ -150,6 +152,7 @@ export const PAGE_GROUPS: PageGroup[] = [
             { id: 'A-01', name: 'Admin Dashboard', userType: 'Admin' },
             { id: 'A-02', name: 'User Management', userType: 'Admin' },
             { id: 'A-CUSTOMIZE', name: 'CRM Customize', userType: 'Admin' },
+            { id: 'A-AUTOMATIONS', name: 'Automations', userType: 'Admin' },
             { id: 'E-TRASH', name: 'Trash Bin', userType: 'Admin' },
             { id: 'A-03', name: 'Estimate Pricing', userType: 'Admin' },
             { id: 'A-05', name: 'Line Item Master', userType: 'Admin' },

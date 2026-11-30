@@ -36,6 +36,7 @@ import CustomerInputPage from './pages/CustomerInputPage'; // E-02a
 import EmployeePipelinePage from './pages/EmployeePipelinePage'; // E-05
 import IncomeActionatorPage from './pages/IncomeActionatorPage'; // E-16
 import CommissionCompassPage from './pages/CommissionCompassPage'; // E-17
+import JobCostingPage from './pages/JobCostingPage'; // E-COSTING
 import ReportingPage from './pages/ReportingPage'; // E-18
 import EmployeeInfoPage from './pages/EmployeeInfoPage'; // E-21
 import EmployeeTimeoffPage from './pages/EmployeeTimeoffPage'; // E-22 / E-04
@@ -51,8 +52,10 @@ import ContactsListPage from './pages/ContactsListPage';
 import AccountsListPage from './pages/AccountsListPage';
 import ContactVendorProfilePage from './pages/ContactVendorProfilePage'; // E-25
 import CustomersPortalPage from './pages/CustomersPortalPage'; // E-CUSTOMERS
+import PeoplePage from './pages/PeoplePage'; // E-PEOPLE
 import InboxPage from './pages/InboxPage'; // E-INBOX
 import CrmCustomizePage from './pages/CrmCustomizePage'; // A-CUSTOMIZE
+import AutomationsPage from './pages/AutomationsPage'; // A-AUTOMATIONS
 import TasksPage from './pages/TasksPage'; // E-TASKS
 import CalendarPage from './pages/CalendarPage'; // E-04
 import CompanyPage from './pages/CompanyPage';
@@ -266,11 +269,13 @@ export const pageComponentMap: Record<string, React.FC> = {
   'A-05': LineItemCatalogPage,
   'A-06': LineItemProfilePage,
   'A-CUSTOMIZE': CrmCustomizePage,
+  'A-AUTOMATIONS': AutomationsPage,
 
   // Employee (Employee World Section 2)
   'E-01': EmployeeHomepage,
   'E-02a': CustomerInputPage,
   'E-CUSTOMERS': CustomersPortalPage,
+  'E-PEOPLE': PeoplePage,
   'E-INBOX': InboxPage,
   'E-TASKS': TasksPage,
   'E-TEMP': PreConversionRecordPage,
@@ -288,6 +293,7 @@ export const pageComponentMap: Record<string, React.FC> = {
   'E-15': ProjectProfilePage,
   'E-16': IncomeActionatorPage,
   'E-17': CommissionCompassPage,
+  'E-COSTING': JobCostingPage,
   'E-18': ReportingPage,
   'E-19': LineItemCatalogPage,
   'E-20': LineItemProfilePage,

@@ -62,6 +62,7 @@ const getIconForPage = (id: string) => {
     if (id === 'A-01') return <HomeIcon className="h-5 w-5" />;
     if (id === 'A-02') return <UserIcon className="h-5 w-5" />;
     if (id === 'A-CUSTOMIZE') return <SlidersHorizontal className="h-5 w-5" />;
+    if (id === 'A-AUTOMATIONS') return <BoltIcon className="h-5 w-5" />;
     if (id === 'A-LOGS') return <DocumentTextIcon className="h-5 w-5" />;
     if (id === 'A-03') return <CurrencyDollarIcon className="h-5 w-5" />;
     if (id === 'A-04') return <BoltIcon className="h-5 w-5" />;
@@ -76,6 +77,7 @@ const getIconForPage = (id: string) => {
     if (id === 'E-01') return <HomeIcon className="h-5 w-5" />;
     if (id === 'E-02a') return <BriefcaseIcon className="h-5 w-5" />;
     if (id === 'E-CUSTOMERS') return <UsersIcon className="h-5 w-5" />;
+    if (id === 'E-PEOPLE') return <UsersIcon className="h-5 w-5" />;
     if (id === 'E-INBOX') return <InboxIcon className="h-5 w-5" />;
     if (id === 'E-TASKS') return <TasksIcon className="h-5 w-5" />;
     if (id === 'E-03') return <BoltIcon className="h-5 w-5" />;
@@ -85,6 +87,7 @@ const getIconForPage = (id: string) => {
     if (id === 'E-15') return <BriefcaseIcon className="h-5 w-5" />;
     if (id === 'E-16') return <CurrencyDollarIcon className="h-5 w-5" />;
     if (id === 'E-17') return <ChartBarIcon className="h-5 w-5" />;
+    if (id === 'E-COSTING') return <CalculatorIcon className="h-5 w-5" />;
     if (id === 'E-18') return <ChartPieIcon className="h-5 w-5" />;
     if (id === 'E-19') return <ListBulletIcon className="h-5 w-5" />;
     if (id === 'E-23') return <PriceTagIcon className="h-5 w-5" />;

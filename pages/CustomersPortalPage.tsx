@@ -42,6 +42,7 @@ import {
     subscribeToCrmCustomization,
     CrmCustomizationConfig,
 } from '../lib/crmCustomizationService';
+import { triggerStageAutomations } from '../lib/automationService';
 
 // ── Initial Relational Demonstration Records ────────────────────────────────────
 // Seed data showcasing the exact 5-tier architecture:
@@ -1256,6 +1257,18 @@ export const CustomersPortalPage: React.FC = () => {
                 `Changed pipeline stage of customer "${targetClient.name}" (ID: ${clientId}) to ${newStage}`,
                 { clientId, clientName: targetClient.name, newStage, timestamp: new Date().toISOString() }
             );
+
+            // Fire matching active Stage-Triggered Automations in the background
+            triggerStageAutomations({
+                newStage,
+                clientName: targetClient.name,
+                contactName: targetClient.primary_contact?.name || targetClient.name,
+                contactEmail: targetClient.primary_contact?.email || undefined,
+                contactPhone: targetClient.primary_contact?.phone || undefined,
+                clientId,
+            }).catch((err) => {
+                console.warn('[CustomersPortal] Stage automation trigger note:', err);
+            });
         }
     };
 
