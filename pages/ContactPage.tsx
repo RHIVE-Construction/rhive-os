@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import PageContainer from '../components/PageContainer';
 import { Card } from '../components/ui/card';
 import { Button } from '../components/ui/button';
+import { Switch } from '../components/ui/switch';
 import { Input } from '../components/ui/input';
 import { MapPinIcon, UserIcon, RhiveLogo, ShareIcon } from '../components/icons';
 import { getMapsApiKey } from '../lib/mapsConfig';

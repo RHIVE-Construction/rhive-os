@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RHIVE OS — CRM Updates, Visual Guide &amp; Interactive SOP Manual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --pink: #ec028b;
+      --gold: #e2ab49;
+      --bg: #05050a;
+      --card: #0c0d14;
+      --card-2: #121420;
+      --border: #252838;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --sky: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Rubik', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, rgba(236,2,139,0.12), transparent 35%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--sky); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 5, 10, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+    .brand-badge {
+      background: var(--pink);
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 0 14px rgba(236, 2, 139, 0.45);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pill-btn:hover { border-color: var(--pink); color: #fff; }
+    .pill-btn.active, .pill-btn.primary {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(236, 2, 139, 0.35);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(236,2,139,0.14), rgba(12,13,20,0.95) 55%, rgba(226,171,73,0.12));
+      border: 1px solid rgba(236,2,139,0.35);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .hero p { margin: 0 0 18px; color: #d1d5db; max-width: 780px; }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .meta-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.55);
+      border: 1px solid var(--border);
+      color: #e5e7eb;
+    }
+    .meta-chip strong { color: var(--pink); }
+
+    /* Interactive Progress Bar (Kinesthetic Tracker) */
+    .progress-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .progress-track {
+      flex: 1;
+      min-width: 220px;
+      height: 12px;
+      background: #1a1d2d;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pink), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 36px;
+    }
+    .section-title {
+      font-size: 24px;
+      font-weight: 900;
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .section-title span.tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(236,2,139,0.15);
+      border: 1px solid rgba(236,2,139,0.4);
+      color: var(--pink);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 800;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .route-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(56,189,248,0.12);
+      border: 1px solid rgba(56,189,248,0.35);
+      color: var(--sky);
+    }
+    .purpose {
+      color: var(--muted);
+      margin: 0 0 16px;
+      font-size: 14px;
+    }
+
+    /* Mermaid Wrapper */
+    .diagram-box {
+      background: #080910;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    th {
+      background: #0f111c;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(37,40,56,0.65);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    /* Screenshots */
+    .screenshot-frame {
+      margin: 16px 0;
+      border: 1px solid rgba(236,2,139,0.35);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      cursor: zoom-in;
+    }
+    .screenshot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .screenshot-caption {
+      padding: 8px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      background: #0a0b12;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Steps List */
+    .steps {
+      margin: 12px 0 18px;
+      padding-left: 20px;
+    }
+    .steps li {
+      margin-bottom: 8px;
+      color: #e5e7eb;
+      font-size: 14px;
+    }
+
+    /* Kinesthetic Hands-On Drill Box (Quantum Pills — NO CHECKBOXES) */
+    .drill-box {
+      background: linear-gradient(135deg, rgba(236,2,139,0.08), rgba(16,185,129,0.06));
+      border: 1px solid rgba(236,2,139,0.35);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+    .drill-header {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .drill-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+      user-select: none;
+      font-size: 13.5px;
+    }
+    .drill-item:hover { background: rgba(255,255,255,0.04); }
+    .drill-item.done { color: #9ca3af; text-decoration: line-through; }
+    .quantum-pill {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid #4b5563;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: all 0.2s;
+      font-size: 12px;
+      font-weight: 900;
+      color: transparent;
+    }
+    .drill-item.done .quantum-pill {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+      box-shadow: 0 0 10px rgba(16,185,129,0.5);
+    }
+
+    /* Color Key Grid */
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .key-card {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      font-size: 13px;
+    }
+
+    /* QA Pass/Fail Toggle */
+    .qa-status-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: #141622;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .qa-status-btn.pass {
+      background: rgba(16,185,129,0.18);
+      border-color: var(--green);
+      color: #6ee7b7;
+    }
+    .qa-status-btn.fail {
+      background: rgba(239,68,68,0.18);
+      border-color: var(--red);
+      color: #fca5a5;
+    }
+
+    /* Bug Template Box */
+    .code-block {
+      background: #080910;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      color: #e5e7eb;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 12px;
+      border: 1px solid var(--pink);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--green);
+      color: #022c22;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      .topbar, .controls, .toast, .lightbox { display: none !important; }
+      body { background: #fff; color: #111; }
+      .card, .hero, .progress-card, .diagram-box, .drill-box {
+        background: #fff !important;
+        color: #111 !important;
+        border-color: #d1d5db !important;
+        break-inside: avoid;
+      }
+      .purpose, .steps li, td, th { color: #111 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation & Audience Switcher -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">RHIVE OS</span>
+      <span>CRM Updates &amp; Interactive SOP Guide</span>
+    </div>
+    <div class="controls">
+      <button class="pill-btn active" onclick="setRoleView('all', this)">All Sections</button>
+      <button class="pill-btn" onclick="setRoleView('users', this)">End-User SOP</button>
+      <button class="pill-btn" onclick="setRoleView('qa', this)">QA Tester SOP</button>
+      <button class="pill-btn" onclick="copyShareLink()">Copy Link</button>
+      <button class="pill-btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1>RHIVE OS — CRM Updates &amp; Hands-On SOP Manual</h1>
+      <p>
+        Built for both <strong>Visual Learners</strong> (interactive system maps, live UI screenshots, color-coded tables)
+        and <strong>Kinesthetic Learners</strong> (click-to-complete hands-on practice drills and live QA test switches).
+      </p>
+      <div class="meta-strip">
+        <div class="meta-chip"><strong>Branch:</strong> november-crm-updates</div>
+        <div class="meta-chip"><strong>Official Email:</strong> Office@RhiveConstruction.com</div>
+        <div class="meta-chip"><strong>Official SMS / Phone:</strong> (435) 417-6637</div>
+        <div class="meta-chip"><strong>Design Rule:</strong> Quantum Switches Only (Zero Checkboxes)</div>
+      </div>
+    </section>
+
+    <!-- Live Kinesthetic Completion Bar -->
+    <section class="progress-card">
+      <div>
+        <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--pink);font-weight:800;">
+          Interactive Hands-On Progress
+        </div>
+        <div id="progressText" style="font-size:14px;color:#d1d5db;margin-top:2px;">
+          0 of 0 drills &amp; QA checks completed
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <button class="pill-btn" onclick="resetProgress()">Reset Progress</button>
+    </section>
+
+    <!-- VISUAL BIG-PICTURE SYSTEM MAP -->
+    <section class="section" data-role="all">
+      <h2 class="section-title">🗺️ Big-Picture System Map <span class="tag">Visual Overview</span></h2>
+      <div class="card">
+        <p class="purpose">See how all 8 updated CRM modules talk to each other in one seamless roofing pipeline:</p>
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart LR
+    A["1. Customers Portal (/customers)"] -->|"Stage Change"| G["7. Automation Manager (/automations)"]
+    A -->|"Unified Sync"| B["2. People Directory (/people)"]
+    B -->|"Batch Email / Tags / CSV"| C["3. Unified Inbox (/inbox)"]
+    G -->|"Auto Email & SMS"| C
+    G -->|"Auto Follow-Up Task"| D["4. Tasks (/tasks)"]
+    A -->|"Tier 1-4 Hierarchy"| D
+    E["5. Calendar (/calendar)"] -->|"Custom Appt Stages"| F["6. CRM Customize (/customize)"]
+    F -->|"Custom Fields, Stages & Tags"| A
+    F -->|"Custom Tags"| B
+    A -->|"Contract & Supplements"| H["8. Job Costing & POs (/job-costing)"]
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 1: COMPLETE LIST OF UPDATES -->
+    <section class="section" data-role="all">
+      <h2 class="section-title">📋 Part 1: Complete List of CRM Updates <span class="tag">Customers → Latest</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Module</th>
+              <th>Sidebar Location</th>
+              <th>Direct Path</th>
+              <th>What Was Added / Upgraded</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td><strong>Customers Portal</strong></td>
+              <td>Core Command → Customers</td>
+              <td><span class="route-pill">/customers</span></td>
+              <td>5-Tier hierarchy (Client → Campus → Phase → Building → Job), live Stage Switcher connected to CRM Customize, and automatic trigger hook into Automation Manager on stage change.</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td><strong>People Directory</strong></td>
+              <td>Core Command → People</td>
+              <td><span class="route-pill">/people</span></td>
+              <td>Clean unified directory merging &amp; deduplicating every email/contact across <code>contacts</code>, <code>accounts</code>, and <code>projects</code>. Includes Left Smart Lists, Batch Email, Bulk Tagging, Copy Emails, Export CSV, and Right Filter Builder.</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td><strong>Unified Inbox, Batch Email &amp; Connect Email</strong></td>
+              <td>Core Command → Inbox &amp; User Profile</td>
+              <td><span class="route-pill">/inbox</span></td>
+              <td>Live 2-way delivery via <code>Office@RhiveConstruction.com</code>, Gmail IMAP inbound sync, Batch Email Campaigns with Plain Text / Raw HTML toggle &amp; live preview, merge tags, and per-user Google Workspace Connect Email.</td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td><strong>Tasks (Live Suggestions)</strong></td>
+              <td>Core Command → Tasks</td>
+              <td><span class="route-pill">/tasks</span></td>
+              <td>Cascading live Firestore autocomplete dropdowns for Tier 1 Customer, Tier 2 Property Campus, and Tier 4 Building Asset.</td>
+            </tr>
+            <tr>
+              <td><strong>5</strong></td>
+              <td><strong>Calendar</strong></td>
+              <td>Core Command → Calendar</td>
+              <td><span class="route-pill">/calendar</span></td>
+              <td>Synced live with custom Appointment Stages configured inside CRM Customize.</td>
+            </tr>
+            <tr>
+              <td><strong>6</strong></td>
+              <td><strong>CRM Customize Hub</strong></td>
+              <td>Administration → CRM Customize</td>
+              <td><span class="route-pill">/customize</span></td>
+              <td>4-card admin control center for Custom Fields, Custom Stages, Tags, and Appointment Stages — synced in real time across the CRM.</td>
+            </tr>
+            <tr>
+              <td><strong>7</strong></td>
+              <td><strong>Automation Manager</strong></td>
+              <td>Administration → Automations</td>
+              <td><span class="route-pill">/automations</span></td>
+              <td>Stage-triggered workflow engine with 5 default roofing workflows, Quantum Switches, Test Run simulator, Create Automation modal, and Execution History audit log.</td>
+            </tr>
+            <tr>
+              <td><strong>8</strong></td>
+              <td><strong>Job Costing &amp; Material PO Tracker</strong></td>
+              <td>Financial Control → Job Costing &amp; P&amp;L</td>
+              <td><span class="route-pill">/job-costing</span></td>
+              <td>Per-job Profit &amp; Loss worksheet with editable Contract Price, Supplements, Collected Amount, Estimated vs. Actual Costs, live Gross Margin gauge, CSV export, and integrated Material PO &amp; Delivery Board.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PART 2: END-USER SOP -->
+    <section class="section" data-role="users">
+      <h2 class="section-title">🎓 Part 2: End-User SOP <span class="tag">Beginner Friendly + Hands-On Drills</span></h2>
+
+      <!-- Module 1 -->
+      <div class="card">
+        <h3>1. Customers Portal <span class="route-pill">/customers</span></h3>
+        <p class="purpose">Your master account &amp; property hierarchy for residential homeowners and commercial multi-building accounts.</p>
+        <ol class="steps">
+          <li>In the left sidebar, click <strong>Core Command → Customers</strong>.</li>
+          <li>Search for any customer or filter by Residential / Commercial or Stage.</li>
+          <li>Click the customer's <strong>Stage Badge</strong> (e.g., <code>Stage 1: LEAD</code>) to move them to the next stage.</li>
+          <li><strong>Automatic Magic:</strong> Moving a customer's stage immediately saves to Firestore and triggers any active workflow in <strong>Automations</strong>.</li>
+        </ol>
+        <div class="drill-box">
+          <div class="drill-header">🖐️ Hands-On Practice Drill (2 Min) — Click each pill as you do it</div>
+          <div class="drill-item" data-drill="u-cust-1"><div class="quantum-pill">✓</div><span>Open <strong>Customers</strong> (<code>/customers</code>) and locate a <code>[TEST]</code> customer.</span></div>
+          <div class="drill-item" data-drill="u-cust-2"><div class="quantum-pill">✓</div><span>Click their Stage Badge and switch them to <code>Stage 1: LEAD (Intake)</code>.</span></div>
+        </div>
+      </div>
+
+      <!-- Module 2 -->
+      <div class="card">
+        <h3>2. People Directory <span class="route-pill">/people</span></h3>
+        <p class="purpose">A clean, fast master list of every person and email address across the entire RHIVE database — built for quick filtering, CSV exports, and Batch Emailing.</p>
+        <div class="screenshot-frame" onclick="openLightbox('images/people-directory.png')">
+          <img src="images/people-directory.png" alt="RHIVE People Directory Live View" />
+          <div class="screenshot-caption"><span>Live View: People Directory (/people)</span><span>Click image to zoom 🔍</span></div>
+        </div>
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart LR
+    S1["1. Pick Smart List (Left)"] --> S2["2. Optional: Click Filters (Right)"]
+    S2 --> S3["3. Select Pink Pills (or leave unselected for all shown)"]
+    S3 --> S4["4. Click Batch Email, Tag, Copy Emails, or Export CSV"]
+          </div>
+        </div>
+        <ol class="steps">
+          <li>Open <strong>Core Command → People</strong>.</li>
+          <li>Click <strong>Has Email Address</strong> on the left to instantly hide records without an email.</li>
+          <li>Click any blue email address to copy it immediately, or click <strong>Copy Emails</strong> in the toolbar to copy the entire list.</li>
+          <li>Click <strong>Filters</strong> → <strong>Add a filter</strong> to filter by Name, Email, Phone, Address, Stage, Source, or Tags — then click <strong>Save as Smart List</strong> to pin it to your sidebar.</li>
+          <li>Click <strong>Batch Email (X)</strong> → enter Subject &amp; Body (supports <code>{{first_name}}</code> and a <strong>Raw HTML</strong> switch) → click <strong>Send</strong>.</li>
+        </ol>
+        <div class="drill-box">
+          <div class="drill-header">🖐️ Hands-On Practice Drill (3 Min)</div>
+          <div class="drill-item" data-drill="u-ppl-1"><div class="quantum-pill">✓</div><span>Open <strong>People</strong> and click <strong>Has Email Address</strong> in the left sidebar.</span></div>
+          <div class="drill-item" data-drill="u-ppl-2"><div class="quantum-pill">✓</div><span>Click <strong>Filters</strong> → <strong>Add a filter</strong> → choose <strong>Email</strong> → <code>Contains</code> → type <code>gmail.com</code>.</span></div>
+          <div class="drill-item" data-drill="u-ppl-3"><div class="quantum-pill">✓</div><span>Click <strong>Copy Emails</strong> and paste into a scratchpad to verify the copied list.</span></div>
+        </div>
+      </div>
+
+      <!-- Module 3 -->
+      <div class="card">
+        <h3>3. Unified Inbox, Batch Email &amp; Connect Email <span class="route-pill">/inbox</span></h3>
+        <p class="purpose">Send &amp; receive real customer emails from <code>Office@RhiveConstruction.com</code>, run HTML/text campaigns, or connect your own Google Workspace email.</p>
+        <ol class="steps">
+          <li>Open <strong>Core Command → Inbox</strong> to view inbound customer replies (<strong>Inbox</strong>) and outbound messages/campaigns (<strong>Sent</strong>).</li>
+          <li>To connect your personal <code>@rhiveconstruction.com</code> Gmail: open your <strong>User Profile</strong> → find <strong>Connect Email</strong> → set the <strong>Share your emails</strong> Quantum Switch ON (team visible) or OFF (private) → click <strong>Sign in with Google</strong>.</li>
+          <li>For HTML newsletters, click <strong>Batch Email</strong>, flip <strong>Raw HTML</strong> ON (or paste HTML directly to auto-detect), check the live preview, and click <strong>Send</strong>.</li>
+        </ol>
+        <div class="drill-box">
+          <div class="drill-header">🖐️ Hands-On Practice Drill (2 Min)</div>
+          <div class="drill-item" data-drill="u-inb-1"><div class="quantum-pill">✓</div><span>Open <strong>Inbox → Sent</strong> and confirm recent outbound emails display <code>To: &lt;Recipient&gt;</code>.</span></div>
+          <div class="drill-item" data-drill="u-inb-2"><div class="quantum-pill">✓</div><span>Open <strong>Batch Email</strong>, add your own work email via <strong>+ Add</strong>, and send a quick test email.</span></div>
+        </div>
+      </div>
+
+      <!-- Module 4 -->
+      <div class="card">
+        <h3>4. Tasks (Live Hierarchy Autocomplete) <span class="route-pill">/tasks</span></h3>
+        <p class="purpose">Create follow-ups and field tasks linked directly to real Firestore customers, campuses, and buildings.</p>
+        <ol class="steps">
+          <li>Open <strong>Core Command → Tasks</strong> → click <strong>New Task</strong>.</li>
+          <li>Type in <strong>Tier 1: Parent Customer</strong> and pick from the live Firestore suggestions.</li>
+          <li>Click <strong>Tier 2: Property Campus</strong> and <strong>Tier 4: Building Asset</strong> to pick matching child properties.</li>
+        </ol>
+        <div class="drill-box">
+          <div class="drill-header">🖐️ Hands-On Practice Drill (1 Min)</div>
+          <div class="drill-item" data-drill="u-tsk-1"><div class="quantum-pill">✓</div><span>Click <strong>New Task</strong>, type <code>UNPHC</code> in Tier 1, select it, and verify Tier 2 suggests its campuses.</span></div>
+        </div>
+      </div>
+
+      <!-- Module 5 -->
+      <div class="card">
+        <h3>5. CRM Customize Hub <span class="route-pill">/customize</span></h3>
+        <p class="purpose">Admin control center to customize Fields, Pipeline Stages, Tags, and Calendar Appointment Stages with zero code.</p>
+        <div class="screenshot-frame" onclick="openLightbox('images/crm-customize.png')">
+          <img src="images/crm-customize.png" alt="CRM Customize Hub Live View" />
+          <div class="screenshot-caption"><span>Live View: CRM Customize Hub (/customize)</span><span>Click image to zoom 🔍</span></div>
+        </div>
+        <ol class="steps">
+          <li>Open <strong>Administration → CRM Customize</strong>.</li>
+          <li>Add or edit items inside <strong>Custom Fields</strong>, <strong>Custom Stages</strong>, <strong>Tags</strong>, or <strong>Appointment Stages</strong>.</li>
+          <li>Click <strong>Save</strong> — updates sync live across Customers, People, Contacts, and Calendar.</li>
+        </ol>
+      </div>
+
+      <!-- Module 6 -->
+      <div class="card">
+        <h3>6. Automation Manager <span class="route-pill">/automations</span></h3>
+        <p class="purpose">Stage-triggered workflows that automatically email, text, and create follow-up tasks whenever a customer moves stages.</p>
+        <div class="diagram-box">
+          <div class="mermaid">
+sequenceDiagram
+    participant Rep as Team Member
+    participant CRM as Customers Portal
+    participant Auto as Automation Engine
+    participant Client as Customer
+    participant Tasks as RHIVE Tasks
+
+    Rep->>CRM: Moves Customer to "Stage 7: INSTALL"
+    CRM->>Auto: triggerStageAutomations("Stage 7: INSTALL")
+    Auto->>Client: Sends Crew Arrival Email & SMS
+    Auto->>Tasks: Creates Install QC Follow-Up Task
+    Auto->>Auto: Logs Run in Execution History
+          </div>
+        </div>
+        <ol class="steps">
+          <li>Open <strong>Administration → Automations</strong>.</li>
+          <li>Flip any rule's <strong>Quantum Switch</strong> ON or OFF.</li>
+          <li>Click <strong>Test Run</strong> on any rule to send a live test email to yourself (defaults to <code>sheena.l@rhiveconstruction.com</code>) before turning it on for customers.</li>
+          <li>Click <strong>New Automation</strong> to build custom stage rules, or view <strong>Execution History</strong> to audit every automated run.</li>
+        </ol>
+        <div class="drill-box">
+          <div class="drill-header">🖐️ Hands-On Practice Drill (2 Min)</div>
+          <div class="drill-item" data-drill="u-aut-1"><div class="quantum-pill">✓</div><span>Open <strong>Automations</strong> and click <strong>Test Run</strong> on <em>New Lead Instant Welcome</em>.</span></div>
+          <div class="drill-item" data-drill="u-aut-2"><div class="quantum-pill">✓</div><span>Switch to <strong>Execution History</strong> and confirm your test run appears at the top.</span></div>
+        </div>
+      </div>
+
+      <!-- Module 7 -->
+      <div class="card">
+        <h3>7. Job Costing, Live Profit Margin &amp; Material PO Tracker <span class="route-pill">/job-costing</span></h3>
+        <p class="purpose">Track exact per-job Profit &amp; Loss in real time and monitor ABC Supply / SRS / GAF Purchase Order deliveries in one place.</p>
+        <div class="screenshot-frame" onclick="openLightbox('images/job-costing.png')">
+          <img src="images/job-costing.png" alt="Job Costing & Live Profit Margin View" />
+          <div class="screenshot-caption"><span>Live View: Job Costing &amp; Live Profit Margin (/job-costing)</span><span>Click image to zoom 🔍</span></div>
+        </div>
+        <div class="key-grid">
+          <div class="key-card" style="border-color:rgba(16,185,129,0.5);">
+            <strong style="color:#34d399;">🟢 Green — Healthy Margin</strong><br />
+            At or above your Target Margin % (default 35%).
+          </div>
+          <div class="key-card" style="border-color:rgba(245,158,11,0.5);">
+            <strong style="color:#fbbf24;">🟡 Amber — Watch Margin</strong><br />
+            Within 10% below target — check material/crew overruns.
+          </div>
+          <div class="key-card" style="border-color:rgba(239,68,68,0.5);">
+            <strong style="color:#f87171;">🔴 Red — Critical Margin</strong><br />
+            Below threshold — immediate PM/Admin review needed.
+          </div>
+        </div>
+        <ol class="steps">
+          <li>Open <strong>Financial Control → Job Costing &amp; P&amp;L</strong>.</li>
+          <li>Select a job or click <strong>+ New Job Worksheet</strong> (use <strong>Quick-Fill from Live CRM Record</strong> to pull an existing project).</li>
+          <li>Edit <strong>Contract Price</strong>, <strong>Supplements / COs</strong>, <strong>Collected</strong>, or inline <strong>Actual Costs</strong> — Gross Profit and the Margin Gauge recalculate immediately.</li>
+          <li>Flip the <strong>Paid</strong> Quantum Switch as supplier/crew bills are paid, or switch to the <strong>Material PO Tracker</strong> tab to monitor all open deliveries.</li>
+          <li>Click <strong>Export CSV</strong> to download an accounting-ready spreadsheet.</li>
+        </ol>
+        <div class="drill-box">
+          <div class="drill-header">🖐️ Hands-On Practice Drill (3 Min)</div>
+          <div class="drill-item" data-drill="u-jc-1"><div class="quantum-pill">✓</div><span>Select <strong>RC-2026-081 (Escalante Park)</strong> and add <code>$1,000</code> to Supplements — watch the live Margin % bar update.</span></div>
+          <div class="drill-item" data-drill="u-jc-2"><div class="quantum-pill">✓</div><span>Switch to the <strong>Material PO Tracker</strong> tab and verify all supplier PO statuses appear.</span></div>
+          <div class="drill-item" data-drill="u-jc-3"><div class="quantum-pill">✓</div><span>Click <strong>Export CSV</strong> to verify the accounting download.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 3: QA TESTER SOP -->
+    <section class="section" data-role="qa">
+      <h2 class="section-title">🧪 Part 3: Detailed QA Tester SOP <span class="tag">Click Status Pills to Track Run</span></h2>
+      <div class="card">
+        <p class="purpose">
+          <strong>Pre-Test Setup:</strong> Confirm <code>npm run build</code> exits with code <code>0</code>, log in as <strong>Admin</strong>, and keep Browser DevTools → Console open. Fail any case with an uncaught <code>TypeError</code> or Firestore <code>PERMISSION_DENIED</code>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Module</th>
+                <th>Test Steps</th>
+                <th>Expected Result</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>QA-01</strong></td>
+                <td>Customers → Automations</td>
+                <td>1. Enable <em>New Lead Instant Welcome</em> in <code>/automations</code>.<br>2. Move a <code>[TEST]</code> customer with email to <code>Stage 1: LEAD</code>.<br>3. Check <strong>Execution History</strong>, <strong>Inbox → Sent</strong>, and <strong>Tasks</strong>.</td>
+                <td>Log shows <code>success</code>; email &amp; task created. <strong>Edge Case:</strong> Moving to <code>Stage 10: COMPLETED</code> must NOT trigger <code>Stage 1</code>.</td>
+                <td><button class="qa-status-btn" data-qa="QA-01" onclick="cycleQa(this)">PENDING</button></td>
+              </tr>
+              <tr>
+                <td><strong>QA-02</strong></td>
+                <td>People — Layout &amp; Sync</td>
+                <td>1. Open <code>/people</code> at <code>1280px</code> width.<br>2. Wait for Firestore hydration.<br>3. Inspect all 4 columns and <code>[TEST]</code> initials.</td>
+                <td>Zero crash on Firestore <code>Timestamp</code>; all 4 columns fit without clipping <code>Created</code>; initials strip <code>[TEST]</code> brackets.</td>
+                <td><button class="qa-status-btn" data-qa="QA-02" onclick="cycleQa(this)">PENDING</button></td>
+              </tr>
+              <tr>
+                <td><strong>QA-03</strong></td>
+                <td>People — Filters &amp; Smart Lists</td>
+                <td>1. Click <strong>Filters → Add a filter → Email Contains @</strong>.<br>2. Save as Smart List <code>QA Email List</code>.<br>3. Reload page.</td>
+                <td>Table filters live; <code>QA Email List</code> persists in left sidebar after reload.</td>
+                <td><button class="qa-status-btn" data-qa="QA-03" onclick="cycleQa(this)">PENDING</button></td>
+              </tr>
+              <tr>
+                <td><strong>QA-04</strong></td>
+                <td>People — Batch Email &amp; CSV</td>
+                <td>1. Select 1 test person via pink pill.<br>2. Click <strong>Batch Email (1)</strong> with <code>{{first_name}}</code> → Send.<br>3. Test <strong>Copy Emails</strong> &amp; <strong>Export CSV</strong>.</td>
+                <td>Email delivers from <code>Office@RhiveConstruction.com</code>; clipboard populated; CSV downloads cleanly.</td>
+                <td><button class="qa-status-btn" data-qa="QA-04" onclick="cycleQa(this)">PENDING</button></td>
+              </tr>
+              <tr>
+                <td><strong>QA-05</strong></td>
+                <td>Inbox &amp; Connect Email</td>
+                <td>1. Verify <code>/inbox</code> Inbox &amp; Sent counts.<br>2. In User Profile → <strong>Connect Email</strong>, toggle Share switch &amp; click <strong>Sign in with Google</strong>.</td>
+                <td>Google OAuth popup opens cleanly with zero <code>api-key-not-valid</code> or <code>unauthorized-domain</code> errors.</td>
+                <td><button class="qa-status-btn" data-qa="QA-05" onclick="cycleQa(this)">PENDING</button></td>
+              </tr>
+              <tr>
+                <td><strong>QA-06</strong></td>
+                <td>Tasks — Cascading Hierarchy</td>
+                <td>1. Open <code>/tasks</code> → <strong>New Task</strong>.<br>2. Pick a Firestore customer in Tier 1.<br>3. Inspect Tier 2 &amp; Tier 4 suggestions.</td>
+                <td>Live dropdowns populate from Firestore <code>accounts</code>, <code>properties</code>, and <code>projects</code>.</td>
+                <td><button class="qa-status-btn" data-qa="QA-06" onclick="cycleQa(this)">PENDING</button></td>
+              </tr>
+              <tr>
+                <td><strong>QA-07</strong></td>
+                <td>CRM Customize Propagation</td>
+                <td>1. Add tag <code>QA-VIP</code> in <code>/customize</code> &amp; Save.<br>2. Open <code>/people</code> → click <strong>Tag</strong>.</td>
+                <td><code>QA-VIP</code> appears immediately as a clickable tag pill.</td>
+                <td><button class="qa-status-btn" data-qa="QA-07" onclick="cycleQa(this)">PENDING</button></td>
+              </tr>
+              <tr>
+                <td><strong>QA-08</strong></td>
+                <td>Job Costing &amp; PO Board</td>
+                <td>1. Create a worksheet via <strong>Quick-Fill</strong>.<br>2. Add 1 Materials item (with PO # &amp; Status) + 1 Labor item.<br>3. Edit Actual Cost, flip <strong>Paid</strong> switch, reload page.</td>
+                <td>Live Margin %, Gross Profit, and Paid totals update instantly and persist in Firestore; PO shows in <strong>Material PO Tracker</strong>.</td>
+                <td><button class="qa-status-btn" data-qa="QA-08" onclick="cycleQa(this)">PENDING</button></td>
+              </tr>
+              <tr>
+                <td><strong>QA-09</strong></td>
+                <td>RHIVE Design System</td>
+                <td>Inspect <code>/people</code>, <code>/automations</code>, <code>/job-costing</code>, <code>/customize</code>, <code>/inbox</code>.</td>
+                <td>Zero HTML checkboxes; no prohibited button labels (e.g. <code>Abort</code>); phone <code>(435) 417-6637</code> &amp; email <code>Office@RhiveConstruction.com</code>.</td>
+                <td><button class="qa-status-btn" data-qa="QA-09" onclick="cycleQa(this)">PENDING</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:14px;">🚨 Bug Reporting Template for Testers</strong>
+            <button class="pill-btn" onclick="copyBugTemplate()">Copy Bug Template</button>
+          </div>
+          <div id="bugTemplate" class="code-block">Test ID: QA-__
+Page URL: /______
+Viewport / Browser: (e.g. Chrome 1280x720)
+Steps to Reproduce:
+1.
+2.
+Expected Result:
+Actual Result:
+Console Error (paste red text from DevTools):
+Screenshot attached: Yes / No</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Image Zoom Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Zoomed Screenshot" />
+  </div>
+
+  <div id="toast" class="toast">Copied!</div>
+
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+
+    const DRILL_STORAGE = 'rhive_sop_drills_v1';
+    const QA_STORAGE = 'rhive_sop_qa_v1';
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function setRoleView(role, btn) {
+      document.querySelectorAll('.topbar .pill-btn').forEach(b => {
+        if (b.textContent.includes('Sections') || b.textContent.includes('SOP')) b.classList.remove('active');
+      });
+      btn.classList.add('active');
+      document.querySelectorAll('section[data-role]').forEach(sec => {
+        const secRole = sec.getAttribute('data-role');
+        if (role === 'all' || secRole === 'all' || secRole === role) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    }
+
+    function copyShareLink() {
+      navigator.clipboard?.writeText(window.location.href);
+      showToast('Share link copied to clipboard!');
+    }
+
+    function copyBugTemplate() {
+      const txt = document.getElementById('bugTemplate').textContent;
+      navigator.clipboard?.writeText(txt);
+      showToast('Bug report template copied!');
+    }
+
+    function loadState() {
+      const drills = JSON.parse(localStorage.getItem(DRILL_STORAGE) || '{}');
+      document.querySelectorAll('.drill-item').forEach(item => {
+        const id = item.getAttribute('data-drill');
+        if (drills[id]) item.classList.add('done');
+        item.addEventListener('click', () => {
+          item.classList.toggle('done');
+          const curr = JSON.parse(localStorage.getItem(DRILL_STORAGE) || '{}');
+          curr[id] = item.classList.contains('done');
+          localStorage.setItem(DRILL_STORAGE, JSON.stringify(curr));
+          updateProgress();
+        });
+      });
+
+      const qa = JSON.parse(localStorage.getItem(QA_STORAGE) || '{}');
+      document.querySelectorAll('.qa-status-btn').forEach(btn => {
+        const id = btn.getAttribute('data-qa');
+        if (qa[id]) applyQaStyle(btn, qa[id]);
+      });
+
+      updateProgress();
+    }
+
+    function applyQaStyle(btn, state) {
+      btn.classList.remove('pass', 'fail');
+      if (state === 'PASS') {
+        btn.classList.add('pass');
+        btn.textContent = 'PASS ✓';
+      } else if (state === 'FAIL') {
+        btn.classList.add('fail');
+        btn.textContent = 'FAIL ✕';
+      } else {
+        btn.textContent = 'PENDING';
+      }
+    }
+
+    function cycleQa(btn) {
+      const id = btn.getAttribute('data-qa');
+      const curr = JSON.parse(localStorage.getItem(QA_STORAGE) || '{}');
+      const next = curr[id] === 'PASS' ? 'FAIL' : curr[id] === 'FAIL' ? 'PENDING' : 'PASS';
+      curr[id] = next;
+      localStorage.setItem(QA_STORAGE, JSON.stringify(curr));
+      applyQaStyle(btn, next);
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const drillItems = document.querySelectorAll('.drill-item');
+      const doneDrills = document.querySelectorAll('.drill-item.done').length;
+      const qaBtns = document.querySelectorAll('.qa-status-btn');
+      const passQa = document.querySelectorAll('.qa-status-btn.pass').length;
+      const total = drillItems.length + qaBtns.length;
+      const done = doneDrills + passQa;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressText').textContent =
+        `${done} of ${total} hands-on drills & QA checks completed (${pct}%)`;
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function resetProgress() {
+      localStorage.removeItem(DRILL_STORAGE);
+      localStorage.removeItem(QA_STORAGE);
+      document.querySelectorAll('.drill-item').forEach(i => i.classList.remove('done'));
+      document.querySelectorAll('.qa-status-btn').forEach(b => applyQaStyle(b, 'PENDING'));
+      updateProgress();
+      showToast('Progress reset');
+    }
+
+    loadState();
+  </script>
+</body>
+</html>

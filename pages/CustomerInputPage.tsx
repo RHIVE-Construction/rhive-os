@@ -2157,8 +2157,61 @@ const CustomerInputPage: React.FC = () => {
     }, []);
 
     // Session Restore from sessionStorage telemetry states on mount
+    const [knownCompanies, setKnownCompanies] = useState<typeof MOCK_UTAH_COMPANIES>(MOCK_UTAH_COMPANIES);
+
+    useEffect(() => {
+        const pool = new Map<string, typeof MOCK_UTAH_COMPANIES[0]>();
+        MOCK_UTAH_COMPANIES.forEach(c => pool.set(c.name.toLowerCase().trim(), c));
+
+        users.forEach(u => {
+            if (u.name && !pool.has(u.name.toLowerCase().trim())) {
+                pool.set(u.name.toLowerCase().trim(), {
+                    name: u.name,
+                    address: '',
+                    city: 'Salt Lake City',
+                    state: 'UT',
+                    zip: ''
+                });
+            }
+        });
+
+        try {
+            const savedClients = localStorage.getItem('rhive_customer_clients');
+            if (savedClients) {
+                const parsed = JSON.parse(savedClients);
+                parsed.forEach((c: any) => {
+                    if (c.name && !pool.has(c.name.toLowerCase().trim())) {
+                        pool.set(c.name.toLowerCase().trim(), {
+                            name: c.name,
+                            address: c.billing_address || '',
+                            city: 'Salt Lake City',
+                            state: 'UT',
+                            zip: ''
+                        });
+                    }
+                });
+            }
+        } catch { /* ignore */ }
+
+        setKnownCompanies(Array.from(pool.values()));
+    }, [users]);
+
     useEffect(() => {
         const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+        const intakeParentCompany = sessionStorage.getItem('intakeParentCompany');
+        const intakePropertyName = sessionStorage.getItem('intakePropertyName');
+        if (intakeParentCompany || intakePropertyName) {
+            setCompanyData(prev => ({
+                parentCompany: intakeParentCompany || prev.parentCompany,
+                propertyName: intakePropertyName || prev.propertyName
+            }));
+            if (intakeParentCompany) {
+                setProjectCategory('Commercial');
+            }
+            sessionStorage.removeItem('intakeParentCompany');
+            sessionStorage.removeItem('intakePropertyName');
+        }
+
         const intakeCategory = sessionStorage.getItem('intakeCategory') || urlParams?.get('category');
         if (intakeCategory === 'Commercial' || intakeCategory === 'Residential' || intakeCategory === 'Government') {
             setProjectCategory(intakeCategory);
@@ -2611,8 +2664,9 @@ const CustomerInputPage: React.FC = () => {
         // 2. Resolve Company (if commercial / government)
         let resolvedCompanyId = '';
         if (requiresOrganization && companyData.parentCompany) {
+            const compName = companyData.parentCompany.trim();
             const companyMatch = users.find(u => 
-                u.name.toLowerCase().trim() === companyData.parentCompany.toLowerCase().trim()
+                u.name.toLowerCase().trim() === compName.toLowerCase()
             );
             if (companyMatch) {
                 resolvedCompanyId = companyMatch.id;
@@ -2620,12 +2674,26 @@ const CustomerInputPage: React.FC = () => {
                 resolvedCompanyId = `U-COMP-${Date.now()}`;
                 addUser({
                     id: resolvedCompanyId,
-                    name: companyData.parentCompany,
+                    name: compName,
                     role: 'Customer',
                     email: '',
                     phone: ''
                 });
             }
+
+            // Consolidate in Firestore accounts collection so it shows in Customers & Accounts directory
+            accountService.create({
+                name: compName,
+                accountName: compName,
+                company: compName,
+                customer_type: projectCategory,
+                propertyName: companyData.propertyName || propertyData.address,
+                projectAddress: propertyData.address,
+                city: propertyData.city || 'Salt Lake City',
+                state: propertyData.state || 'UT',
+                zip: propertyData.zip || '',
+                created_at: new Date().toISOString()
+            }).catch(e => console.warn('[intake] accountService.create non-blocking note:', e?.message));
         }
 
         // Determine owner ID for property/project
